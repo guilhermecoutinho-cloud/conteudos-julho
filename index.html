@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano Estratégico de Conteúdo | Grupo Eletric Minas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        eletric: {
+                            red: '#D32F2F',       /* Vermelho Eletric Minas */
+                            redGlow: '#FF5252',  /* Vermelho para brilhos/destaques */
+                            black: '#0A0A0A',     /* Fundo principal super escuro */
+                            grayDark: '#171717',  /* Fundo secundário (cards) */
+                            grayBorder: '#262626', /* Bordas dos cards */
+                            grayText: '#A3A3A3',  /* Texto secundário (cinza claro) */
+                            white: '#FAFAFA'      /* Texto principal */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        body {
+            background-color: #0A0A0A; /* eletric-black */
+            color: #FAFAFA; /* eletric-white */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(211, 47, 47, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(211, 47, 47, 0.03), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        /* Animações de entrada suaves */
+        .fade-in-up {
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        /* Scrollbar estilizada estilo terminal/hacker */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; border-left: 1px solid #262626; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D32F2F; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+
+        /* Padrão de Grade (Tech Grid) */
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Efeito de brilho vermelho suave no topo */
+        .glow-top {
+            box-shadow: inset 0 20px 50px -20px rgba(211, 47, 47, 0.15);
+        }
+
+        /* Cards Neon effect no hover */
+        .neon-card {
+            transition: all 0.3s ease;
+        }
+        .neon-card:hover {
+            border-color: rgba(211, 47, 47, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(211, 47, 47, 0.15);
+            transform: translateY(-4px);
+        }
+
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-eletric-red selection:text-white" x-data="{ activeTab: 'instagram' }">
+
+    <header class="relative glow-top border-b border-eletric-grayBorder overflow-hidden">
+        <div class="absolute inset-0 bg-tech-grid z-0 mask-image:linear-gradient(to_bottom,black,transparent)"></div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 fade-in-up">
+            <div class="text-center flex flex-col items-center">
+                
+                <!-- Logo -->
+                <div class="mb-8 p-1 bg-gradient-to-b from-white/10 to-transparent rounded-2xl inline-block shadow-2xl">
+                    <img src="image_26d9bf.png" alt="Logo Grupo Eletric Minas" class="h-28 rounded-xl bg-black" onerror="this.style.display='none'">
+                </div>
+                
+                <!-- Badge Estratégia -->
+                <div class="inline-flex items-center rounded-full px-5 py-2 text-xs tracking-widest uppercase font-bold text-eletric-redGlow bg-eletric-red/10 border border-eletric-red/30 mb-8 backdrop-blur-md">
+                    <i class="ph-fill ph-lightning w-4 h-4 mr-2"></i>
+                    Estratégia de Posicionamento B2B
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                    Plano de Conteúdo <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-eletric-redGlow to-red-800">
+                        Integrado 2026
+                    </span>
+                </h1>
+                
+                <p class="mt-4 text-xl text-eletric-grayText max-w-2xl mx-auto font-light leading-relaxed">
+                    Estratégia de Atração, Autoridade e Geração de Leads para a Engenharia Industrial do <strong>Grupo Eletric Minas</strong>.
+                </p>
+                
+                <div class="mt-14 flex flex-col sm:flex-row justify-center gap-6 w-full max-w-lg mx-auto">
+                    <!-- Botão Instagram -->
+                    <button @click="activeTab = 'instagram'" 
+                            :class="activeTab === 'instagram' ? 'bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F56040] text-white shadow-[0_0_20px_rgba(253,29,29,0.3)]' : 'bg-eletric-grayDark text-eletric-grayText border border-eletric-grayBorder hover:bg-[#262626] hover:text-white'"
+                            class="flex-1 px-6 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-3 relative overflow-hidden group">
+                        <i class="ph ph-instagram-logo text-2xl"></i>
+                        Estratégia Instagram
+                        <div x-show="activeTab === 'instagram'" class="absolute bottom-0 left-0 w-full h-1 bg-white opacity-20"></div>
+                    </button>
+                    
+                    <!-- Botão LinkedIn -->
+                    <button @click="activeTab = 'linkedin'" 
+                            :class="activeTab === 'linkedin' ? 'bg-[#0077b5] text-white shadow-[0_0_20px_rgba(0,119,181,0.3)]' : 'bg-eletric-grayDark text-eletric-grayText border border-eletric-grayBorder hover:bg-[#262626] hover:text-white'"
+                            class="flex-1 px-6 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-3 relative overflow-hidden group">
+                        <i class="ph-fill ph-linkedin-logo text-2xl"></i>
+                        Estratégia LinkedIn
+                        <div x-show="activeTab === 'linkedin'" class="absolute bottom-0 left-0 w-full h-1 bg-white opacity-20"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        
+        <!-- ============================================== -->
+        <!-- SESSÃO INSTAGRAM                               -->
+        <!-- ============================================== -->
+        <div x-show="activeTab === 'instagram'" 
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 transform translate-y-8"
+             x-transition:enter-end="opacity-100 transform translate-y-0"
+             class="space-y-12">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 fade-in-up">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#833AB4] via-[#FD1D1D] to-[#FCB045] flex items-center justify-center shadow-lg">
+                        <i class="ph ph-instagram-logo text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-white tracking-tight">Pautas Instagram</h2>
+                        <p class="text-eletric-grayText font-medium mt-1">Conscientização Visual & Quebra de Objeções.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-eletric-grayDark border border-eletric-grayBorder rounded-lg p-2 text-sm text-eletric-grayText">
+                    <span class="px-3 py-1 rounded bg-[#262626] text-white">1 Reels</span>
+                    <span class="px-3 py-1 rounded bg-[#262626] text-white">2 Estáticos</span>
+                    <span class="px-3 py-1 rounded bg-[#262626] text-white">3 Carrosseis</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-100 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-white/[0.02] to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#FD1D1D] to-[#FCB045]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-eletric-redGlow">
+                                <i class="ph-fill ph-video-camera text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">01. Reels (15s)</span>
+                            </div>
+                            <span class="bg-[#262626] text-eletric-grayText text-xs font-semibold px-2 py-1 rounded border border-white/5">Topo de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">O Verdadeiro Custo da Parada</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-film-strip text-eletric-red"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Gravação estilo "selfie" de técnico na planta ou B-roll de maquinário industrial rodando com legendas dinâmicas pulando na tela.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-microphone-stage text-eletric-red"></i> Locução</h4>
+                            <div class="space-y-2 text-sm text-gray-300 bg-black/50 p-4 rounded-xl border border-white/5">
+                                <p><strong class="text-eletric-redGlow">[0-4s]</strong> "Você sabe qual é o verdadeiro custo de uma hora de máquina parada na sua indústria?"</p>
+                                <p><strong class="text-eletric-redGlow">[4-9s]</strong> "Com certeza, é muito mais caro do que a prevenção. Painéis dão sinais claros."</p>
+                                <p><strong class="text-eletric-redGlow">[9-15s]</strong> "Não espere o prejuízo. Acesse nosso site e agende um diagnóstico."</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-eletric-red"></i> Legenda do Post</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono whitespace-pre-wrap leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">Sua linha de produção não pode ser refém de falhas elétricas. O custo de uma preventiva é uma fração do prejuízo da parada. ⚡
+👉 Link na bio.
+<span class="text-blue-400">#ManutençãoIndustrial #EletricMinas</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-200 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-white/[0.02] to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#833AB4] to-[#FD1D1D]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-eletric-redGlow">
+                                <i class="ph-fill ph-cards text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">02. Carrossel (5 Slides)</span>
+                            </div>
+                            <span class="bg-[#262626] text-eletric-grayText text-xs font-semibold px-2 py-1 rounded border border-white/5">Meio de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">O "Provisório" Custa Caro</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-eletric-red"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Uso de imagens reais de campo para gerar choque. Contrastar gambiarra vs padrão Eletric Minas.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-eletric-red"></i> Copy (Destaques)</h4>
+                            <div class="space-y-2">
+                                <div class="bg-black/50 border border-white/5 rounded-lg p-3 text-sm">
+                                    <span class="text-eletric-redGlow text-[10px] font-bold uppercase tracking-widest block mb-1">Capa</span>
+                                    <p class="text-white">O "provisório" que virou definitivo está custando caro?</p>
+                                </div>
+                                <div class="bg-black/50 border border-white/5 rounded-lg p-3 text-sm border-l-2 border-l-emerald-500">
+                                    <span class="text-emerald-400 text-[10px] font-bold uppercase tracking-widest block mb-1">Slide 4 (Solução)</span>
+                                    <p class="text-white">O Padrão Eletric Minas.</p>
+                                    <p class="text-gray-400 text-xs mt-1">Painéis organizados e seguros.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-eletric-red"></i> Legenda do Post</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono whitespace-pre-wrap leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">Uma solução temporária acaba virando definitiva e colocando em risco a planta. Há 21 anos entregamos segurança e conformidade técnica. Fale com a equipe.
+<span class="text-blue-400">#SegurançaElétrica #PainelElétrico</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-300 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-white/[0.02] to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-eletric-grayBorder"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-eletric-redGlow">
+                                <i class="ph-fill ph-image text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">03. Estático</span>
+                            </div>
+                            <span class="bg-[#262626] text-eletric-grayText text-xs font-semibold px-2 py-1 rounded border border-white/5">Institucional</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">O Peso da Segurança</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-eletric-red"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Foto premium de técnico paramentado com EPI completo (arco elétrico). Cores sóbrias e corporativas.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-eletric-red"></i> Copy da Arte</h4>
+                            <div class="bg-black/50 border border-white/5 rounded-xl p-5 text-center flex flex-col justify-center h-24">
+                                <p class="font-bold text-white leading-tight">Na indústria, não existe atalho para a segurança.</p>
+                                <p class="text-eletric-grayText mt-2 text-xs">Método, Ética e Respeito.</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-eletric-red"></i> Legenda do Post</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono whitespace-pre-wrap leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">A base de qualquer operação é a segurança. Por trás de toda intervenção existe um protocolo rígido. A segurança é a 1ª ferramenta que tiramos da caixa.
+<span class="text-blue-400">#SegurançaDoTrabalho #EletricMinas</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-100 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-white/[0.02] to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-600 to-orange-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-eletric-redGlow">
+                                <i class="ph-fill ph-cards text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">04. Carrossel (6 Slides)</span>
+                            </div>
+                            <span class="bg-[#262626] text-eletric-grayText text-xs font-semibold px-2 py-1 rounded border border-white/5">Meio de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Checklist: 4 Sinais Críticos</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-eletric-red"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Arte limpa estilo alerta. Ícones grandes em vermelho/laranja para cada sinal para leitura rápida.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-list-checks text-eletric-red"></i> Tópicos (Arte)</h4>
+                            <ul class="text-sm text-gray-300 space-y-2 bg-black/50 p-4 border border-white/5 rounded-xl">
+                                <li class="flex items-center gap-3"><i class="ph-fill ph-speaker-high text-lg text-orange-500"></i> Ruídos anormais</li>
+                                <li class="flex items-center gap-3"><i class="ph-fill ph-fire text-lg text-orange-500"></i> Cheiro de queimado</li>
+                                <li class="flex items-center gap-3"><i class="ph-fill ph-lightning text-lg text-orange-500"></i> Disjuntores desarmando</li>
+                                <li class="flex items-center gap-3"><i class="ph-fill ph-thermometer-hot text-lg text-orange-500"></i> Painéis quentes</li>
+                            </ul>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-eletric-red"></i> Legenda do Post</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono whitespace-pre-wrap leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">Problemas avisam antes do colapso. Treinar a equipe para identificar esses 4 sinais pode evitar a perda de dias de produção.
+<span class="text-blue-400">#ChecklistIndustrial #ManutençãoPreditiva</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-200 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-white/[0.02] to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-eletric-grayBorder"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-eletric-redGlow">
+                                <i class="ph-fill ph-image text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">05. Estático</span>
+                            </div>
+                            <span class="bg-[#262626] text-eletric-grayText text-xs font-semibold px-2 py-1 rounded border border-white/5">Topo de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Frase de Impacto</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-eletric-red"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Fundo escuro com textura industrial leve. Foco total em tipografia pesada e centralizada.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-eletric-red"></i> Copy da Arte</h4>
+                            <div class="bg-[#050505] border border-white/5 rounded-xl p-5 text-center flex flex-col justify-center h-32 relative overflow-hidden">
+                                <div class="absolute -top-10 -right-10 text-9xl text-white/[0.02] font-serif">"</div>
+                                <p class="font-black text-lg text-white leading-tight z-10 uppercase">Sua manutenção está em dia...</p>
+                                <p class="text-eletric-redGlow mt-2 text-sm font-medium z-10">...ou você só está esperando a próxima peça quebrar?</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-eletric-red"></i> Legenda do Post</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono whitespace-pre-wrap leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">Há uma diferença brutal entre manutenção reativa disfarçada e verdadeira manutenção preditiva. Não deixe a falha ditar seu ritmo. 
+<span class="text-blue-400">#Confiabilidade #Indústria</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-300 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-white/[0.02] to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-eletric-redGlow">
+                                <i class="ph-fill ph-cards text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">06. Carrossel (5 Slides)</span>
+                            </div>
+                            <span class="bg-[#262626] text-emerald-400 text-xs font-semibold px-2 py-1 rounded border border-emerald-500/20">Fundo de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Estudo de Caso</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-eletric-red"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Design corporativo "Cenário vs Solução vs Resultado". Imagem que remeta a laudo termográfico.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-quotes text-eletric-red"></i> Destaque da Arte</h4>
+                            <div class="bg-emerald-950/30 border border-emerald-500/20 rounded-xl p-4 text-center h-24 flex items-center justify-center">
+                                <p class="text-emerald-400 text-sm font-medium italic">"A Eletric Minas reduziu nossas paradas surpresas a zero no último semestre."</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-eletric-red"></i> Legenda do Post</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono whitespace-pre-wrap leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">O melhor indicador não é o tamanho do relatório, é a linha rodando. Quando a manutenção é feita com engenharia, o resultado aparece na rentabilidade.
+<span class="text-blue-400">#ProvaSocial #EngenhariaElétrica</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- SESSÃO LINKEDIN                                -->
+        <!-- ============================================== -->
+        <div x-show="activeTab === 'linkedin'" 
+             x-cloak
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 transform translate-y-8"
+             x-transition:enter-end="opacity-100 transform translate-y-0"
+             class="space-y-12">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 fade-in-up">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-[#0077b5] flex items-center justify-center shadow-lg shadow-[#0077b5]/30">
+                        <i class="ph-fill ph-linkedin-logo text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-white tracking-tight">Pautas LinkedIn</h2>
+                        <p class="text-eletric-grayText font-medium mt-1">Linguagem B2B, ROI, Dados e Tomada de Decisão.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-eletric-grayDark border border-eletric-grayBorder rounded-lg p-2 text-sm text-eletric-grayText">
+                    <span class="px-3 py-1 rounded bg-[#262626] text-white">4 Estáticos</span>
+                    <span class="px-3 py-1 rounded bg-[#262626] text-white">1 Artigo</span>
+                    <span class="px-3 py-1 rounded bg-[#262626] text-white">1 Enquete</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-100 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-[#0077b5]/10 to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-[#0077b5]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-[#0077b5]">
+                                <i class="ph-fill ph-article text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">01. Artigo / Texto Longo</span>
+                            </div>
+                            <span class="bg-[#0077b5]/20 text-[#0077b5] text-xs font-bold px-2 py-1 rounded">Fundo de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">O Custo Oculto do Downtime</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-[#0077b5]"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Arte sóbria. Fábrica imponente ou gráfico de queda financeira. Cores: Azul-escuro e cinza.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-[#0077b5]"></i> Texto da Arte</h4>
+                            <div class="bg-black/50 border border-white/5 rounded-xl p-4 text-center">
+                                <p class="font-bold text-white text-base">O Custo Oculto do Tempo de Inatividade.</p>
+                                <p class="text-gray-400 mt-2 text-xs">Quanto a sua indústria perde por cada hora de máquina parada?</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-[#0077b5]"></i> Resumo da Legenda (Longo)</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">Para calcular o downtime, o gestor precisa considerar: faturamento perdido, horas extras da equipe, multas contratuais e desgaste do maquinário. A prevenção é infinitamente mais barata. Diretores: não deixem o CAPEX ser engolido por corretivas.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-200 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-[#0077b5]/10 to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-[#0077b5]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-[#0077b5]">
+                                <i class="ph-fill ph-handshake text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">02. Estático</span>
+                            </div>
+                            <span class="bg-[#0077b5]/20 text-[#0077b5] text-xs font-bold px-2 py-1 rounded">Autoridade B2B</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Parceria Eletric Minas & Eaton</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-[#0077b5]"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Estilo "Comunicado Oficial". Logotipos da Eletric Minas e da Eaton com excelente respiro, fundo limpo.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-[#0077b5]"></i> Texto da Arte</h4>
+                            <div class="bg-black/50 border border-white/5 rounded-xl p-4 text-center">
+                                <span class="text-[#0077b5] text-[10px] font-bold uppercase tracking-widest block mb-1">Aliança Estratégica</span>
+                                <p class="font-bold text-white text-base">Uma parceria sólida pela confiabilidade da sua planta.</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-[#0077b5]"></i> Resumo da Legenda</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">A confiabilidade depende de quem executa e dos componentes aplicados. Contar com a homologação da Eaton valida nosso rigor de 21 anos. Benefício: maior vida útil e tempo de resposta (SLA) otimizado. Excelência não aceita atalhos.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-100 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-[#0077b5]/10 to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-[#0077b5]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-[#0077b5]">
+                                <i class="ph-fill ph-chart-bar text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">03. Enquete Nativa</span>
+                            </div>
+                            <span class="bg-[#0077b5]/20 text-[#0077b5] text-xs font-bold px-2 py-1 rounded">Lead Gen</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Mapeamento de Dores do Setor</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div class="bg-yellow-900/20 border border-yellow-700/50 p-4 rounded-xl text-sm text-yellow-500 flex items-start gap-3">
+                            <i class="ph-fill ph-warning-circle text-2xl flex-shrink-0 mt-0.5"></i>
+                            <p><strong>Atenção:</strong> Não há arte. Publicar via Enquete Oficial do LinkedIn. Equipe comercial deve abordar ativamente quem votar em B, C ou D via Inbox.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-3 flex items-center gap-2"><i class="ph-fill ph-list-numbers text-[#0077b5]"></i> Estrutura da Enquete</h4>
+                            <div class="bg-black/50 border border-white/5 rounded-xl p-4">
+                                <p class="font-bold text-white mb-3 text-sm">Gestores: Qual é o seu maior gargalo na gestão elétrica hoje?</p>
+                                <ul class="space-y-2 text-xs text-gray-400">
+                                    <li>A) Falta orçamento para preventiva</li>
+                                    <li>B) Excesso de paradas corretivas</li>
+                                    <li>C) Falta de mão de obra qualificada</li>
+                                    <li>D) Falta de dados e laudos (Termografia)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 (NOVO - Substitui o PDF) -->
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-200 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-[#0077b5]/10 to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-[#0077b5]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-[#0077b5]">
+                                <i class="ph-fill ph-scales text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">04. Estático Comparativo</span>
+                            </div>
+                            <span class="bg-[#0077b5]/20 text-[#0077b5] text-xs font-bold px-2 py-1 rounded">Fundo de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">O Preço do "Imprevisto"</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-[#0077b5]"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Layout comparativo (A x B). Mostrar visualmente o tempo de uma parada programada (azul) vs o impacto na linha de uma quebra não programada (vermelho).</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-[#0077b5]"></i> Texto da Arte</h4>
+                            <div class="bg-black/50 border border-white/5 rounded-xl p-4 text-center">
+                                <span class="text-white text-xs font-bold uppercase tracking-widest block mb-2 border-b border-white/10 pb-2">O tempo da sua linha de produção:</span>
+                                <div class="grid grid-cols-2 gap-4 mt-2">
+                                    <div>
+                                        <p class="text-[#0077b5] font-bold text-sm">Preditiva</p>
+                                        <p class="text-gray-400 text-[10px]">Intervenção cirúrgica. Zero atraso.</p>
+                                    </div>
+                                    <div class="border-l border-white/10">
+                                        <p class="text-red-500 font-bold text-sm">Corretiva</p>
+                                        <p class="text-gray-400 text-[10px]">SLA incerto. Produção refém.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-[#0077b5]"></i> Resumo da Legenda</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">O verdadeiro problema da manutenção reativa não é o valor da peça de reposição, mas o sequestro do tempo produtivo. Uma intervenção baseada em dados ocorre no melhor cenário; a quebra ocorre sempre no pior. Recupere o controle da sua planta. ⚡</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 (NOVO) -->
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-300 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-[#0077b5]/10 to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-[#0077b5]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-[#0077b5]">
+                                <i class="ph-fill ph-cpu text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">05. Estático de Tendência</span>
+                            </div>
+                            <span class="bg-[#0077b5]/20 text-[#0077b5] text-xs font-bold px-2 py-1 rounded">Meio de Funil</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">O "Achismo" Acabou</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-[#0077b5]"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Fotografia ou montagem premium evidenciando a tecnologia. Ex: Câmera termográfica, notebook robusto em campo ou gráfico digital sobreposto a um painel.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-[#0077b5]"></i> Texto da Arte</h4>
+                            <div class="bg-black/50 border border-white/5 rounded-xl p-4 text-center">
+                                <p class="font-bold text-white text-base">A engenharia industrial não tolera mais suposições.</p>
+                                <p class="text-[#0077b5] mt-2 text-xs font-medium uppercase tracking-widest">A era da manutenção por dados</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-[#0077b5]"></i> Resumo da Legenda</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">Trocar componentes críticos "porque já faz 6 meses" é desperdiçar vida útil e orçamento (OPEX). A Indústria 4.0 exige que a decisão de intervenção venha da condição real do ativo, mapeada por instrumentos precisos. É assim que garantimos a confiabilidade e protegemos o caixa. Fale conosco.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 (NOVO/Atualizado) -->
+                <div class="bg-eletric-grayDark rounded-2xl border border-eletric-grayBorder flex flex-col h-full fade-in-up delay-400 neon-card overflow-hidden">
+                    <div class="p-6 border-b border-eletric-grayBorder bg-gradient-to-b from-[#0077b5]/10 to-transparent relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-[#0077b5]"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-2 text-[#0077b5]">
+                                <i class="ph-fill ph-users-three text-xl"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">06. Estático Institucional</span>
+                            </div>
+                            <span class="bg-[#0077b5]/20 text-[#0077b5] text-xs font-bold px-2 py-1 rounded">Autoridade/Cultura</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Quem Aperta o Botão Importa</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-palette text-[#0077b5]"></i> Direção Visual</h4>
+                            <p class="text-sm text-gray-300">Foto institucional humanizada da equipe técnica em um ambiente corporativo ou durante um DDS (Diálogo Diário de Segurança). Transmitir confiança.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-t text-[#0077b5]"></i> Texto da Arte</h4>
+                            <div class="bg-black/50 border border-white/5 rounded-xl p-4 text-center">
+                                <span class="text-white text-xs font-bold uppercase tracking-widest block mb-2 border-b border-white/10 pb-2">O seu maior ativo protegido pelos melhores</span>
+                                <p class="text-[#0077b5] font-bold text-lg leading-tight mt-2">Tecnologia sem capacitação gera risco. Conhecimento sem norma gera caos.</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-5 border-t border-eletric-grayBorder">
+                            <h4 class="text-xs font-bold text-eletric-grayText uppercase tracking-wider mb-2 flex items-center gap-2"><i class="ph-fill ph-text-align-left text-[#0077b5]"></i> Resumo da Legenda</h4>
+                            <div class="text-xs text-gray-400 bg-black/50 p-4 rounded-xl font-mono leading-relaxed h-28 overflow-y-auto custom-scrollbar border border-white/5">O nível de complexidade das plantas industriais em Minas e SP exige mais do que ferramentas de ponta. Exige profissionais treinados para ler o cenário e atuar com segurança implacável. Há mais de 20 anos construímos uma cultura técnica onde a vida e o patrimônio do cliente são a prioridade zero. Entenda nossa metodologia.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-eletric-grayBorder bg-[#050505] py-12 text-center relative z-10">
+        <p class="text-eletric-grayText text-sm font-medium">
+            Desenvolvido estrategicamente para <strong class="text-white">Grupo Eletric Minas</strong> &copy; 2026
+        </p>
+        <p class="text-xs text-gray-600 mt-2 flex items-center justify-center gap-2">
+            <i class="ph-fill ph-lock-key"></i> Material confidencial de operação comercial.
+        </p>
+    </footer>
+
+</body>
+</html>
